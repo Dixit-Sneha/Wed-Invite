@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Tarun & Shreya | 21 November 2026",
+    "description": "The wedding of Tarun Dixit and Shreya Pandey — 21 November 2026, Mulberry Farms, Jaipur, Rajasthan.",
+    "initials": "T & S",
+    "hashtag": "#TarunWedsShreya"
+  },
+  "couple": {
+    "groomFirstName": "Tarun",
+    "groomLastName": "Dixit",
+    "brideFirstName": "Shreya",
+    "brideLastName": "Pandey",
+    "weddingDateISO": "2026-11-21T10:00:00+05:30",
+    "weddingDateDisplay": "21 November 2026",
+    "location": "Jaipur, Rajasthan",
+    "heroLine1": "The Wedding Of",
+    "heroQuote": "Together with our families, we request the honour of your presence as we celebrate our forever."
+  },
+  "opening": {
+    "ambientLabel": "The Wedding Of Tarun & Shreya",
+    "envelopeCardScript": "Tarun & Shreya",
+    "envelopeCardDate": "21 · 11 · 2026 — JAIPUR",
+    "buttonLabel": "Open Invitation"
+  },
+  "music": {
+    "src": "/audio/theme.mp3",
+    "label": "Music"
+  },
+  "story": {
+    "eyebrow": "Our Story",
+    "heading": "A Beginning, Written Slowly",
+    "pages": [
+      {
+        "title": "From Meetings To Forever",
+        "illustration": "temple",
+        "text": "Our story began at the sacred Govind Dev Ji Temple, where our families introduced us for the very first time. What began as a meeting arranged with love and blessings slowly became conversations we looked forward to, shared laughter, and a quiet understanding. And friendship quietly grew into something beautiful. Our engagement marked a promise, and our wedding begins a lifetime."
+      }
+    ]
+  },
+  "groom": {
+    "name": "Tarun Dixit",
+    "father": "Arvind Dixit",
+    "mother": "Sushma Dixit",
+    "grandparent": "Late Sh. Ram Prasad Dixit",
+    "photo": "/images/groom.jpg",
+    "description": "Grounded in family values and guided by kindness, Tarun believes life's greatest joys are found in togetherness. Today, he begins his most beautiful chapter."
+  },
+  "bride": {
+    "name": "Shreya Pandey",
+    "father": "Rajesh Pandey",
+    "mother": "Anjali Pandey",
+    "grandparent": "Late Sh. Harish Chandra Pandey",
+    "photo": "/images/bride.jpg",
+    "description": "Grace is found in simplicity. With warmth in her smile and kindness in her heart, Shreya begins a beautiful new chapter built on love, trust and togetherness."
+  },
+  "transition": {
+    "lines": [
+      "Every beautiful story has two chapters.",
+      "One tells of him. The other tells of her.",
+      "Together, they become forever."
+    ]
+  },
+  "coupleSection": {
+    "heading": "Two Hearts. Two Families.\nOne Beautiful Beginning.",
+    "subheading": "Counting down to forever"
+  },
+  "events": [
+    {
+      "id": "haldi",
+      "name": "Haldi Hues",
+      "tagline": "A Colorful Morning Of Blessings",
+      "date": "18 November 2026",
+      "time": "10:00 AM",
+      "venue": "Mulberry Farms, Jaipur",
+      "mapUrl": "https://maps.app.goo.gl/LUDsvxedF8CCXVZP8",
+      "theme": {
+        "primary": "#E9A93B",
+        "secondary": "#F4C97A",
+        "background": "#FFF6E6",
+        "accentText": "#7A5215"
+      },
+      "wardrobe": {
+        "bride": "Yellow Traditional",
+        "groom": "Yellow Kurta",
+        "guests": "Shades of Yellow"
+      },
+      "decor": ["Marigolds", "Clay Pots", "Brass Bowls", "Banana Leaves", "Turmeric Splashes"],
+      "particle": "petal-marigold",
+      "description": "A morning bathed in marigold gold and colorful splashes — turmeric, laughter, and the first ceremony of celebration."
+    },
+    {
+      "id": "mehendi",
+      "name": "The Henna Affair",
+      "tagline": "A Colorful Evening Of Intricate Art",
+      "date": "19 November 2026",
+      "time": "4:00 PM",
+      "venue": "Mulberry Farms, Jaipur",
+      "mapUrl": "https://maps.app.goo.gl/LUDsvxedF8CCXVZP8",
+      "theme": {
+        "primary": "#8E9B6E",
+        "secondary": "#CBBFE0",
+        "background": "#F6F2E9",
+        "accentText": "#4A4A2E"
+      },
+      "wardrobe": {
+        "bride": "Pastel Green",
+        "groom": "Pastel Green",
+        "guests": "Pastel Greens & Lavender"
+      },
+      "decor": ["Paisley Motifs", "Mehendi Cones", "Leaf Arches", "Mirror Décor", "Lanterns"],
+      "particle": "leaf",
+      "description": "Lavender dusk light, colorful trailing vines and the quiet art of henna, stroke by stroke."
+    },
+    {
+      "id": "sangeet",
+      "name": "Shaam Shandaar",
+      "tagline": "A Night Of Music & Lights",
+      "date": "20 November 2026",
+      "time": "7:30 PM",
+      "venue": "Mulberry Farms, Jaipur",
+      "mapUrl": "https://maps.app.goo.gl/LUDsvxedF8CCXVZP8",
+      "theme": {
+        "primary": "#C9C9C9",
+        "secondary": "#FFFFFF",
+        "background": "#121212",
+        "accentText": "#EDEDED"
+      },
+      "wardrobe": {
+        "bride": "Glamorous Gown / Lehenga",
+        "groom": "Tuxedo",
+        "guests": "Black-Tie / Formals"
+      },
+      "decor": ["Mirror Reflections", "Moving Spotlights", "Glitter Particles", "Black-Tie Styling"],
+      "particle": "glitter",
+      "description": "A black-tie evening gala — mirrored light, music, and the families dancing as one."
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "tagline": "The Sacred Union",
+      "date": "21 November 2026",
+      "time": "10:00 AM",
+      "venue": "Mulberry Farms, Jaipur",
+      "mapUrl": "https://maps.app.goo.gl/LUDsvxedF8CCXVZP8",
+      "theme": {
+        "primary": "#8B1E2B",
+        "secondary": "#D9BC8B",
+        "background": "#FBF5EC",
+        "accentText": "#5A0F18"
+      },
+      "wardrobe": {
+        "bride": "Traditional Red Bridal Lehenga",
+        "groom": "Traditional Sherwani",
+        "guests": "Traditional Indian Wear"
+      },
+      "decor": ["Mandap", "Sacred Fire", "Rose Petals", "Temple Bells", "Lotus Flowers", "Diya Glow"],
+      "particle": "petal-rose",
+      "description": "Beneath the mandap, before the sacred fire, two families become one."
+    }
+  ],
+  "timeline": {
+    "heading": "Wedding Day Itinerary",
+    "items": [
+      { "label": "Tilak Ceremony", "period": "Morning" },
+      { "label": "Sehra Bandi", "period": "Evening" },
+      { "label": "Baraat", "period": "Evening" },
+      { "label": "Milni", "period": "Evening" },
+      { "label": "Varmala", "period": "Evening" },
+      { "label": "Dinner", "period": "Evening" },
+      { "label": "Pheras", "period": "Night" },
+      { "label": "Vidaai", "period": "Night" }
+    ]
+  },
+  "schedules": {
+    "bride": [
+      { "title": "Bridal Haldi", "time": "10:00 AM, 18 Nov", "venue": "Mulberry Farms, Jaipur", "dressCode": "Yellow Traditional", "notes": "Family only, casual comfort" },
+      { "title": "Mehendi", "time": "4:00 PM, 19 Nov", "venue": "Mulberry Farms Garden", "dressCode": "Pastel Green / Lavender", "notes": "Henna artists arrive by 3:30 PM" },
+      { "title": "Chooda Ceremony", "time": "9:00 AM, 20 Nov", "venue": "Pandey Residence", "dressCode": "Traditional Red & Ivory", "notes": "Maternal uncle presides" },
+      { "title": "Bridal Makeup", "time": "12:00 PM, 21 Nov", "venue": "Bridal Suite, Mulberry Farms", "dressCode": "—", "notes": "Allow 3 hours" },
+      { "title": "Kaleere", "time": "2:00 PM, 21 Nov", "venue": "Bridal Suite", "dressCode": "—", "notes": "Close friends ceremony" },
+      { "title": "Bridal Entry", "time": "6:30 PM, 21 Nov", "venue": "Mulberry Farms Mandap", "dressCode": "Bridal Lehenga", "notes": "Entry follows Baraat & Milni" }
+    ],
+    "groom": [
+      { "title": "Haldi", "time": "10:00 AM, 18 Nov", "venue": "Mulberry Farms", "dressCode": "Yellow Traditional", "notes": "Family only, casual comfort" },
+      { "title": "Tilak", "time": "11:00 AM, 19 Nov", "venue": "Dixit Residence", "dressCode": "Cream Kurta", "notes": "Bride's family attends" },
+      { "title": "Safa Ceremony", "time": "5:00 PM, 20 Nov", "venue": "Dixit Residence", "dressCode": "—", "notes": "Traditional turban tying" },
+      { "title": "Sehra Bandi", "time": "5:00 PM, 21 Nov", "venue": "Dixit Residence", "dressCode": "Sherwani", "notes": "Elders bless the groom" },
+      { "title": "Ghurchadi", "time": "5:30 PM, 21 Nov", "venue": "Dixit Residence", "dressCode": "Sherwani", "notes": "Mare ceremony before departure" },
+      { "title": "Baraat Departure", "time": "6:00 PM, 21 Nov", "venue": "Dixit Residence → Mulberry Farms", "dressCode": "Sherwani", "notes": "Procession with music & dhol" }
+    ]
+  },
+  "gallery": {
+    "heading": "Our Memories",
+    "albums": [
+      { "name": "Memories", "cover": "/images/collage.jpg" }
+    ]
+  },
+  "venue": {
+    "name": "The Dixit & The Pandey Family",
+    "address": "Mulberry Farms, Amer Road, Jaipur, Rajasthan 302002",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.9!2d75.8648!3d26.9124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db3c2a3f36d89%3A0x4f6a6e6b4f6a6e6b!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin",
+    "mapUrl": "https://maps.app.goo.gl/LUDsvxedF8CCXVZP8",
+    "nearbyHotels": [],
+    "parkingInfo": "",
+    "airport": "",
+    "railway": ""
+  },
+  "rsvp": {
+    "heading": "Sign Our Guestbook",
+    "subheading": "We would be honoured to have you with us.",
+    "fields": ["name", "phone", "guests", "attending", "transport", "message"]
+  },
+  "thankYou": {
+    "heading": "The Greatest Gift Is Your Presence.",
+    "subheading": "We cannot wait to celebrate with you.",
+    "instagram": "https://www.instagram.com/when_shreya_met_tarun?utm_source=qr&igsh=ZjZpOXRoenVzMDds"
+  }
+}

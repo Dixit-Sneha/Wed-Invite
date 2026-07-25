@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* === PRD-Compliant Light Palette === */
+  --ivory: #FDFBF7;
+  --champagne-beige: #F3EFEB;
+  --dusty-rose: #D4A3A3;
+  --sage-green: #A8B5A1;
+  --soft-peach: #F7E5D4;
+  --muted-lavender: #C5B4C6;
+  --warm-gold: #C9A86A;
+  --charcoal: #2C2C2C;
+  --soft-charcoal: #4A4A4A;
+
+  /* Aliases for components */
+  --bg-primary: var(--ivory);
+  --bg-secondary: var(--champagne-beige);
+  --text-primary: var(--charcoal);
+  --text-secondary: var(--soft-charcoal);
+  --accent-primary: var(--dusty-rose);
+  --accent-secondary: var(--sage-green);
+  --accent-gold: var(--warm-gold);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-champagne-beige: var(--champagne-beige);
+  --color-dusty-rose: var(--dusty-rose);
+  --color-sage-green: var(--sage-green);
+  --color-soft-peach: var(--soft-peach);
+  --color-muted-lavender: var(--muted-lavender);
+  --color-warm-gold: var(--warm-gold);
+  --color-charcoal: var(--charcoal);
+  --color-soft-charcoal: var(--soft-charcoal);
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+/* ========================= */
+/*  Base Styles              */
+/* ========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis Smooth Scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ========================= */
+/*  Utility Classes          */
+/* ========================= */
+
+@utility text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #C9A86A 0%,
+    #F0D98B 30%,
+    #B8943F 60%,
+    #E8D07A 80%,
+    #C9A86A 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility section-pad {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@utility ornate-divider {
+  width: 6rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--warm-gold), transparent);
+  margin-left: auto;
+  margin-right: auto;
+}

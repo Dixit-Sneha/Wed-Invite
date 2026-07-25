@@ -1,0 +1,38 @@
+{
+  "bride": {
+    "firstName": "Shreya",
+    "lastName": "Pandey",
+    "description": "A soul full of warmth and simplicity."
+  },
+  "groom": {
+    "firstName": "Tarun",
+    "lastName": "Dixit",
+    "description": "A heart grounded in family and love."
+  },
+  "story": [
+    {
+      "chapter": 1,
+      "title": "Every Beautiful Story Begins With A Blessing",
+      "text": "Our families first met at Govind Dev Ji Temple, seeking blessings for a new beginning.",
+      "image": "/images/story/story_1.png"
+    },
+    {
+      "chapter": 2,
+      "title": "Conversations That Felt Like Home",
+      "text": "What started as formal meetings blossomed into meaningful conversations, laughter, and a profound sense of belonging.",
+      "image": "/images/story/story_2.png"
+    },
+    {
+      "chapter": 3,
+      "title": "A Family's Blessing",
+      "text": "Our families admired our connection and warmth, beautifully arranging our union and giving their heartfelt blessings.",
+      "image": "/images/story/story_3.png"
+    },
+    {
+      "chapter": 4,
+      "title": "Forever Begins",
+      "text": "An engagement filled with joy, leading us to this beautiful celebration of our love.",
+      "image": "/images/story/story_4.png"
+    }
+  ]
+}

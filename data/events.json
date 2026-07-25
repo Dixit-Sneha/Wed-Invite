@@ -1,0 +1,71 @@
+[
+  {
+    "date": "2026-11-20",
+    "displayDate": "20 November",
+    "events": [
+      {
+        "time": "10:00 AM",
+        "title": "Haldi",
+        "description": "A morning of vibrant colors, turmeric, and joyous blessings.",
+        "location": "Main Courtyard",
+        "attire": "Shades of Yellow"
+      },
+      {
+        "time": "04:00 PM",
+        "title": "Mehendi",
+        "description": "Henna, music, and dancing as the evening sets in.",
+        "location": "The Gardens",
+        "attire": "Pastel Greens"
+      },
+      {
+        "time": "08:00 PM",
+        "title": "Sangeet",
+        "description": "A night of performances, music, and celebration.",
+        "location": "Grand Ballroom",
+        "attire": "Indo-Western/Glamorous"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-21",
+    "displayDate": "21 November",
+    "events": [
+      { 
+        "time": "11:00 AM", 
+        "title": "Tilak & Sehra Bandi",
+        "description": "The auspicious ceremonies marking the groom's readiness.",
+        "location": "Groom's Suite"
+      },
+      { 
+        "time": "04:00 PM", 
+        "title": "Baraat",
+        "description": "The groom's vibrant procession to the wedding venue.",
+        "location": "Venue Entrance"
+      },
+      { 
+        "time": "06:00 PM", 
+        "title": "Milni & Varmala",
+        "description": "The meeting of the families and the exchanging of garlands.",
+        "location": "The Grand Mandap"
+      },
+      { 
+        "time": "08:00 PM", 
+        "title": "Dinner",
+        "description": "A grand feast for all guests.",
+        "location": "Banquet Hall"
+      },
+      { 
+        "time": "11:00 PM", 
+        "title": "Pheras",
+        "description": "The sacred vows around the holy fire.",
+        "location": "The Grand Mandap"
+      },
+      { 
+        "time": "02:00 AM", 
+        "title": "Vidaai",
+        "description": "The emotional farewell as the bride begins her new journey.",
+        "location": "Venue Exit"
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF5EC;
+  --color-champagne: #EAD9BE;
+  --color-peach: #F3D9CC;
+  --color-rose: #D9A79E;
+  --color-sage: #A3B08C;
+  --color-lavender: #CBBFE0;
+  --color-teal: #1A6B5C;
+  --color-teal-dark: #0f4a3d;
+  --color-teal-light: #2D8B70;
+  --color-gold: #B98F51;
+  --color-gold-light: #D9BC8B;
+  --color-gold-dark: #8C6A38;
+  --color-ink: #3C3229;
+  --color-ink-soft: #6b5d4f;
+  --color-gala-black: #121212;
+  --color-gala-silver: #C9C9C9;
+  --color-gala-charcoal: #232323;
+  --color-maroon: #8B1E2B;
+
+  --font-display: var(--font-cormorant), serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+
+  --radius-arch: 150px 150px 6px 6px;
+
+  --animate-draw: draw 3.2s ease forwards;
+  --animate-floatDown: floatDown linear forwards;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-kenBurns: kenBurns 20s ease-in-out infinite;
+  --animate-mandala: mandalaRotate 40s linear infinite;
+  --animate-pulseRing: pulseRing 1.5s ease-out infinite;
+  --animate-heroIn: heroIn 1s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-manrope: 'Manrope', sans-serif;
+  --font-great-vibes: 'Great Vibes', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-ivory text-ink font-body;
+  overflow-x: hidden;
+}
+
+::selection {
+  @apply bg-gold-light text-ink;
+}
+
+/* ---------- shared section utilities ---------- */
+.section {
+  @apply relative w-full min-h-screen flex items-center justify-center overflow-hidden;
+}
+
+.eyebrow {
+  @apply text-[11px] tracking-[0.35em] uppercase text-ink-soft;
+}
+
+.flower-divider {
+  @apply flex items-center justify-center gap-4 my-6;
+}
+.flower-divider span {
+  @apply w-14 h-px bg-gold/60;
+}
+
+/* petals / leaves */
+.falling-piece {
+  position: fixed;
+  top: -8%;
+  pointer-events: none;
+  z-index: 40;
+  will-change: transform, opacity;
+}
+
+/* storybook page */
+.book-page {
+  backface-visibility: hidden;
+  transform-origin: left center;
+}
+
+/* arched portrait frame */
+.arch-frame {
+  border-radius: 150px 150px 6px 6px;
+}
+
+/* gold shimmer text */
+.shimmer-text {
+  background: linear-gradient(90deg, #8C6A38, #D9BC8B, #f0d5a0, #8C6A38);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3.5s ease-in-out infinite;
+}
+
+/* damask pattern overlay */
+.damask-bg {
+  position: relative;
+}
+.damask-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='0.5'%3E%3Cellipse cx='40' cy='40' rx='16' ry='22'/%3E%3Cellipse cx='40' cy='40' rx='8' ry='11'/%3E%3Cpath d='M40 18 C30 18 24 26 24 33 C24 26 18 18 8 18'/%3E%3Cpath d='M40 62 C30 62 24 54 24 47 C24 54 18 62 8 62'/%3E%3Cpath d='M40 18 C50 18 56 26 56 33 C56 26 62 18 72 18'/%3E%3Cpath d='M40 62 C50 62 56 54 56 47 C56 54 62 62 72 62'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='8' cy='40' r='2'/%3E%3Ccircle cx='72' cy='40' r='2'/%3E%3Ccircle cx='40' cy='8' r='2'/%3E%3Ccircle cx='40' cy='72' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* teal damask section */
+.section-teal {
+  background: linear-gradient(160deg, #1a6b5c 0%, #0f4a3d 50%, #1a6b5c 100%);
+}
+
+/* gold ornament line */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ornament-line::before,
+.ornament-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D9BC8B, transparent);
+}
+
+/* event card oval */
+.event-card {
+  background: linear-gradient(160deg, #f8f0dc, #efe3c2);
+  border: 1.5px solid rgba(185,143,81,0.5);
+  border-radius: 50% / 8%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* floating petals */
+@keyframes petalFloat {
+  0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(105vh) rotate(720deg) translateX(30px); opacity: 0; }
+}
+
+/* scroll line indicator */
+@keyframes scrollDown {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+  50.001% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* shimmer */
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* hero name stagger in */
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(60px) skewY(3deg); }
+  to { opacity: 1; transform: translateY(0) skewY(0deg); }
+}
+
+/* mandala slow rotate */
+@keyframes mandalaRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* spotlight sweep */
+@keyframes sweepA {
+  0%, 100% { transform: translateX(0) rotate(8deg); }
+  50% { transform: translateX(60px) rotate(-8deg); }
+}
+@keyframes sweepB {
+  0%, 100% { transform: translateX(0) rotate(-8deg); }
+  50% { transform: translateX(-60px) rotate(8deg); }
+}
+
+/* Ken Burns on hero bg */
+@keyframes kenBurns {
+  0% { transform: scale(1) translateX(0); }
+  50% { transform: scale(1.06) translateX(-1%); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+/* pulse ring on music button */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* timeline line draw */
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes floatDown {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
