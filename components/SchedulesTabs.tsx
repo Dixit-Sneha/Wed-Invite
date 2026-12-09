@@ -10,7 +10,7 @@ export default function SchedulesTabs() {
   const [activeTab, setActiveTab] = useState<'bride' | 'groom'>('bride');
 
   return (
-    <section className="relative w-full py-24 px-6 bg-champagne text-ink overflow-hidden">
+    <section id="schedules" className="relative w-full py-24 px-6 bg-champagne text-ink overflow-hidden">
       {/* Background graphic */}
       <div className="absolute top-0 right-0 opacity-10 pointer-events-none">
         <svg viewBox="0 0 200 200" width="300" height="300">
@@ -89,10 +89,12 @@ export default function SchedulesTabs() {
                           <span className="w-16 flex-shrink-0 text-[10px] tracking-wider uppercase text-gold">Venue</span>
                           <span>{item.venue}</span>
                         </div>
-                        <div className="flex items-start gap-2">
-                          <span className="w-16 flex-shrink-0 text-[10px] tracking-wider uppercase text-gold">Dress</span>
-                          <span>{item.dressCode}</span>
-                        </div>
+                        {item.dressCode && item.dressCode !== '-' && item.dressCode !== '\u2014' && (
+                          <div className="flex items-start gap-2">
+                            <span className="w-16 flex-shrink-0 text-[10px] tracking-wider uppercase text-gold">Dress</span>
+                            <span>{item.dressCode}</span>
+                          </div>
+                        )}
                         {item.notes && item.notes !== '—' && (
                           <div className="flex items-start gap-2">
                             <span className="w-16 flex-shrink-0 text-[10px] tracking-wider uppercase text-gold">Notes</span>

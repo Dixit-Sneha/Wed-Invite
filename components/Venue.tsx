@@ -57,6 +57,7 @@ export default function Venue() {
           <div className="w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden border-2 border-gold/30 shadow-2xl relative">
             {/* Embedded Map */}
             <iframe
+              title={`Map for ${venue.address}`}
               src={venue.mapEmbedUrl}
               width="100%"
               height="100%"

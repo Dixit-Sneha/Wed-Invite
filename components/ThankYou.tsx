@@ -18,7 +18,7 @@ export default function ThankYou() {
 
       {/* Mandala outline graphic */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none w-[600px] h-[600px] flex items-center justify-center">
-        <svg viewBox="0 0 400 400" width="100%" height="100%" className="animate-[mandala_60s_linear_infinite]">
+        <svg viewBox="0 0 400 400" width="100%" height="100%" className="animate-[mandalaRotate_60s_linear_infinite]">
           {Array.from({ length: 12 }).map((_, i) => (
             <path
               key={i}

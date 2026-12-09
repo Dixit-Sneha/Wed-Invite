@@ -36,7 +36,7 @@ export default function Hero() {
       <FloatingPetals />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-end h-full px-6 pb-20 pt-24 w-full">
+      <div className="relative z-10 flex flex-col items-center justify-end h-full px-6 pb-28 pt-24 w-full">
         {/* Big editorial names — like reference site */}
         <div className="overflow-hidden">
           <motion.h1
@@ -99,9 +99,9 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-[12vh] md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+      <div className="hidden sm:flex absolute bottom-20 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 z-10">
         <span className="text-[10px] tracking-[0.3em] uppercase text-gold-light/80">Scroll</span>
-        <span className="relative h-10 w-px overflow-hidden bg-gold-light/30">
+        <span className="relative h-7 w-px overflow-hidden bg-gold-light/30">
           <span
             className="absolute inset-x-0 top-0 h-1/2 bg-gold-light"
             style={{ animation: 'scrollDown 2.2s ease-in-out infinite' }}

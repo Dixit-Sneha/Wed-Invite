@@ -18,7 +18,7 @@ export default function Gallery() {
   const { heading } = weddingData.gallery;
 
   return (
-    <section className="relative w-full py-24 px-6 bg-ivory overflow-hidden">
+    <section id="gallery" className="relative w-full py-24 px-6 bg-ivory overflow-hidden">
       {/* Subtle damask texture */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"

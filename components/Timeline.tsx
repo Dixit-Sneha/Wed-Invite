@@ -8,7 +8,7 @@ export default function Timeline() {
   const { heading, items } = weddingData.timeline;
 
   return (
-    <section className="relative w-full py-24 px-6 overflow-hidden bg-ivory">
+    <section id="itinerary" className="relative w-full py-24 px-6 overflow-hidden bg-ivory">
       {/* Background texture */}
       <div
         className="absolute inset-0 opacity-[0.4]"

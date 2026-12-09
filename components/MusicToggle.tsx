@@ -7,7 +7,7 @@ import weddingData from '@/data/weddingData.json';
 export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [available, setAvailable] = useState(true);
+  const [available, setAvailable] = useState(Boolean(weddingData.music.enabled));
 
   if (!available) {
     return null;

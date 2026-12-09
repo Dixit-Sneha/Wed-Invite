@@ -20,9 +20,9 @@
   --color-gala-charcoal: #232323;
   --color-maroon: #8B1E2B;
 
-  --font-display: var(--font-cormorant), serif;
-  --font-body: var(--font-manrope), sans-serif;
-  --font-script: var(--font-great-vibes), cursive;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
 
   --radius-arch: 150px 150px 6px 6px;
 
@@ -33,12 +33,6 @@
   --animate-mandala: mandalaRotate 40s linear infinite;
   --animate-pulseRing: pulseRing 1.5s ease-out infinite;
   --animate-heroIn: heroIn 1s cubic-bezier(0.22,1,0.36,1) forwards;
-}
-
-:root {
-  --font-cormorant: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-manrope: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-great-vibes: 'Great Vibes', 'Brush Script MT', cursive;
 }
 
 * {

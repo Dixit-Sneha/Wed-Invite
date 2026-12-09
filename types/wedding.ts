@@ -75,7 +75,7 @@ export interface WeddingData {
     envelopeCardDate: string;
     buttonLabel: string;
   };
-  music: { src: string; label: string };
+  music: { enabled?: boolean; src: string; label: string };
   story: { eyebrow: string; heading: string; pages: StoryPage[] };
   groom: Person;
   bride: Person;

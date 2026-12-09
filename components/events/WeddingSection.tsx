@@ -15,7 +15,7 @@ export default function WeddingSection() {
 
   return (
     <section
-      className="relative w-full min-h-screen flex items-center justify-center px-6 py-24 overflow-hidden"
+      className="relative w-full min-h-screen flex items-center justify-center px-6 pt-24 pb-28 overflow-hidden"
       style={{
         background: 'radial-gradient(ellipse at bottom center, #4a0e1a 0%, #2c0a10 40%, #1a0508 100%)',
       }}

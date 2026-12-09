@@ -7,7 +7,8 @@ export default function HaldiSection() {
 
   return (
     <section
-      className="relative w-full min-h-screen flex items-center justify-center px-6 py-24 overflow-hidden"
+      id="events"
+      className="relative w-full min-h-screen flex items-center justify-center px-6 pt-24 pb-28 overflow-hidden"
       style={{ background: 'linear-gradient(160deg, #1A6B5C 0%, #0f4a3d 60%, #1A6B5C 100%)' }}
     >
       {/* Damask pattern */}

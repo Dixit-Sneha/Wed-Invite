@@ -7,7 +7,7 @@ export default function SangeetSection() {
 
   return (
     <section
-      className="relative w-full min-h-screen flex items-center justify-center px-6 py-24 overflow-hidden"
+      className="relative w-full min-h-screen flex items-center justify-center px-6 pt-24 pb-28 overflow-hidden"
       style={{ background: e.theme.background }}
     >
       {/* Moving spotlights */}
