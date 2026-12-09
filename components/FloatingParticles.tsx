@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { seededUnit } from '@/lib/particles';
 
 type Variant = 'petal-marigold' | 'petal-rose' | 'leaf' | 'glitter';
 
@@ -35,6 +36,13 @@ const SHAPES: Record<Variant, { render: () => React.ReactNode; size: [number, nu
   },
 };
 
+const VARIANT_OFFSET: Record<Variant, number> = {
+  'petal-marigold': 100,
+  'petal-rose': 200,
+  leaf: 300,
+  glitter: 400,
+};
+
 export default function FloatingParticles({
   variant,
   count = 18,
@@ -44,15 +52,17 @@ export default function FloatingParticles({
 }) {
   const pieces = useMemo(() => {
     const shape = SHAPES[variant];
+    const base = VARIANT_OFFSET[variant];
     return Array.from({ length: count }).map((_, i) => {
-      const size = shape.size[0] + Math.random() * (shape.size[1] - shape.size[0]);
+      const s = base + i * 7;
+      const size = shape.size[0] + seededUnit(s + 1) * (shape.size[1] - shape.size[0]);
       return {
         id: i,
-        left: Math.random() * 100,
+        left: seededUnit(s + 2) * 100,
         size,
-        duration: 6 + Math.random() * 8,
-        delay: Math.random() * 8,
-        opacity: variant === 'glitter' ? 0.6 + Math.random() * 0.4 : 0.7 + Math.random() * 0.3,
+        duration: 6 + seededUnit(s + 3) * 8,
+        delay: seededUnit(s + 4) * 8,
+        opacity: variant === 'glitter' ? 0.6 + seededUnit(s + 5) * 0.4 : 0.7 + seededUnit(s + 5) * 0.3,
       };
     });
   }, [variant, count]);

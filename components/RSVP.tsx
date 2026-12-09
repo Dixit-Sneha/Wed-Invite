@@ -6,14 +6,42 @@ import weddingData from '@/data/weddingData.json';
 
 export default function RSVP() {
   const { heading, subheading } = weddingData.rsvp;
+  const [name, setName] = useState('');
+  const [transport, setTransport] = useState('');
+  const [attending, setAttending] = useState<'attending' | 'declining' | ''>('');
+  const [guests, setGuests] = useState('');
+  const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [error, setError] = useState('');
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError('');
     setStatus('loading');
-    setTimeout(() => {
+
+    try {
+      const res = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          transport,
+          attending,
+          guests: Number(guests),
+          message,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.error || 'Unable to submit RSVP. Please check your entries.');
+        setStatus('idle');
+        return;
+      }
       setStatus('success');
-    }, 1500);
+    } catch {
+      setError('Network error while sending RSVP. Please try again.');
+      setStatus('idle');
+    }
   }
 
   return (
@@ -61,69 +89,122 @@ export default function RSVP() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-left">
               <div className="relative group">
                 <input
+                  id="rsvp-name"
                   required
                   type="text"
                   placeholder=" "
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   className="peer w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none focus:ring-0 transition-colors"
                 />
-                <label className="absolute left-0 top-3 -translate-y-6 text-xs text-ink-soft transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-base peer-focus:-translate-y-6 peer-focus:text-xs peer-focus:text-gold uppercase tracking-widest">
+                <label
+                  htmlFor="rsvp-name"
+                  className="absolute left-0 top-3 -translate-y-6 text-xs text-ink-soft transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-base peer-focus:-translate-y-6 peer-focus:text-xs peer-focus:text-gold uppercase tracking-widest"
+                >
                   Full Name
                 </label>
               </div>
 
               <div className="relative group pt-4">
-                <select required className="w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none appearance-none uppercase tracking-widest text-sm">
-                  <option value="" disabled selected>Mode of Transport</option>
+                <select
+                  required
+                  aria-label="Mode of Transport"
+                  value={transport}
+                  onChange={(e) => setTransport(e.target.value)}
+                  className="w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none appearance-none uppercase tracking-widest text-sm"
+                >
+                  <option value="" disabled>
+                    Mode of Transport
+                  </option>
                   <option value="Own Vehicle">Own Vehicle</option>
                   <option value="Bus">Bus</option>
                   <option value="Train">Train</option>
                   <option value="Flight">Flight</option>
                 </select>
                 <div className="absolute right-0 top-1/2 pointer-events-none mt-2 text-gold">
-                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </div>
               </div>
 
               <div className="flex gap-6">
                 <label className="flex items-center gap-3 cursor-pointer group">
-                  <input type="radio" name="attending" required className="hidden peer" />
+                  <input
+                    type="radio"
+                    name="attending"
+                    value="attending"
+                    required
+                    checked={attending === 'attending'}
+                    onChange={() => setAttending('attending')}
+                    className="hidden peer"
+                  />
                   <div className="w-4 h-4 rounded-full border border-gold peer-checked:bg-gold transition-colors flex items-center justify-center">
                     <div className="w-1.5 h-1.5 rounded-full bg-white opacity-0 peer-checked:opacity-100 transition-opacity" />
                   </div>
-                  <span className="text-sm text-ink-soft group-hover:text-ink transition-colors uppercase tracking-widest">Attending</span>
+                  <span className="text-sm text-ink-soft group-hover:text-ink transition-colors uppercase tracking-widest">
+                    Attending
+                  </span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer group">
-                  <input type="radio" name="attending" className="hidden peer" />
+                  <input
+                    type="radio"
+                    name="attending"
+                    value="declining"
+                    checked={attending === 'declining'}
+                    onChange={() => setAttending('declining')}
+                    className="hidden peer"
+                  />
                   <div className="w-4 h-4 rounded-full border border-gold peer-checked:bg-gold transition-colors flex items-center justify-center">
                     <div className="w-1.5 h-1.5 rounded-full bg-white opacity-0 peer-checked:opacity-100 transition-opacity" />
                   </div>
-                  <span className="text-sm text-ink-soft group-hover:text-ink transition-colors uppercase tracking-widest">Regretfully Declining</span>
+                  <span className="text-sm text-ink-soft group-hover:text-ink transition-colors uppercase tracking-widest">
+                    Regretfully Declining
+                  </span>
                 </label>
               </div>
 
               <div className="relative group pt-4">
-                <select required className="w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none appearance-none uppercase tracking-widest text-sm">
-                  <option value="" disabled selected>Number of Guests</option>
+                <select
+                  required
+                  aria-label="Number of Guests"
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none appearance-none uppercase tracking-widest text-sm"
+                >
+                  <option value="" disabled>
+                    Number of Guests
+                  </option>
                   <option value="1">Just Me</option>
                   <option value="2">Two</option>
                   <option value="3">Three</option>
                   <option value="4">Four</option>
                 </select>
                 <div className="absolute right-0 top-1/2 pointer-events-none mt-2 text-gold">
-                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </div>
               </div>
 
               <div className="relative group pt-2">
                 <textarea
+                  id="rsvp-message"
                   rows={3}
                   placeholder=" "
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   className="peer w-full border-b border-gold/40 bg-transparent px-0 py-3 text-ink focus:border-gold focus:outline-none focus:ring-0 transition-colors resize-none"
                 />
-                <label className="absolute left-0 top-5 -translate-y-6 text-xs text-ink-soft transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-base peer-focus:-translate-y-6 peer-focus:text-xs peer-focus:text-gold uppercase tracking-widest">
+                <label
+                  htmlFor="rsvp-message"
+                  className="absolute left-0 top-5 -translate-y-6 text-xs text-ink-soft transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-base peer-focus:-translate-y-6 peer-focus:text-xs peer-focus:text-gold uppercase tracking-widest"
+                >
                   Leave a Message
                 </label>
               </div>
+
+              {error && <p className="text-xs text-red-700">{error}</p>}
 
               <button
                 type="submit"
@@ -133,9 +214,15 @@ export default function RSVP() {
                 {status === 'loading' ? (
                   <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
                   </svg>
-                ) : 'Send RSVP'}
+                ) : (
+                  'Send RSVP'
+                )}
               </button>
             </form>
           )}

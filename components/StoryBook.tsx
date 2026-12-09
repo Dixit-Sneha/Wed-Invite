@@ -96,14 +96,3 @@ export default function StoryBook() {
     </section>
   );
 }
-
-function FloralCornerSVG({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 60 60" className={className} style={style} fill="none">
-      <path d="M5 5 C5 5 20 8 28 20 C36 8 55 5 55 5" stroke="#B98F51" strokeWidth="1" fill="none" />
-      <path d="M5 5 C8 20 5 40 15 50" stroke="#B98F51" strokeWidth="1" fill="none" />
-      <circle cx="5" cy="5" r="3" fill="#D9BC8B" />
-      <circle cx="28" cy="20" r="4" fill="#D9BC8B" opacity="0.7" />
-    </svg>
-  );
-}

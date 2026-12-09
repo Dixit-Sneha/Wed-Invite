@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import weddingData from '@/data/weddingData.json';
+import { seededUnit } from '@/lib/particles';
 
 export default function Hero() {
   const { couple } = weddingData;
@@ -120,19 +121,19 @@ export default function Hero() {
   );
 }
 
-function FloatingPetals() {
-  const petals = Array.from({ length: 14 }, (_, i) => ({
-    id: i,
-    left: 5 + Math.random() * 90,
-    duration: 8 + Math.random() * 10,
-    delay: Math.random() * 12,
-    size: 10 + Math.random() * 14,
-    rotate: Math.random() * 360,
-  }));
+const HERO_PETALS = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  left: 5 + seededUnit(i * 13 + 1) * 90,
+  duration: 8 + seededUnit(i * 13 + 2) * 10,
+  delay: seededUnit(i * 13 + 3) * 12,
+  size: 10 + seededUnit(i * 13 + 4) * 14,
+  rotate: seededUnit(i * 13 + 5) * 360,
+}));
 
+function FloatingPetals() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-[5]" aria-hidden>
-      {petals.map((p) => (
+      {HERO_PETALS.map((p) => (
         <div
           key={p.id}
           style={{

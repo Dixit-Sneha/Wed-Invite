@@ -163,7 +163,7 @@ export default function Opening({ onOpened }: { onOpened: () => void }) {
                     </svg>
 
                     <div className="font-script text-[42px] text-gold mt-4" style={{ lineHeight: 1.1 }}>
-                      You're Invited!
+                      You&apos;re Invited!
                     </div>
                   </motion.div>
 
@@ -204,7 +204,7 @@ export default function Opening({ onOpened }: { onOpened: () => void }) {
                   >
                     TS
                   </motion.div>
-                </div>
+                </motion.div>
 
                 {!isOpen && (
                   <motion.button

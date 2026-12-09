@@ -36,9 +36,9 @@
 }
 
 :root {
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-manrope: 'Manrope', sans-serif;
-  --font-great-vibes: 'Great Vibes', cursive;
+  --font-cormorant: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-manrope: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-great-vibes: 'Great Vibes', 'Brush Script MT', cursive;
 }
 
 * {

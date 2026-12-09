@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import ScrollReveal from './ScrollReveal';
 import FloatingParticles from './FloatingParticles';
 import weddingData from '@/data/weddingData.json';

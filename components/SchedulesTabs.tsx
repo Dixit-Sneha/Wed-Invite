@@ -42,7 +42,7 @@ export default function SchedulesTabs() {
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                   />
                 )}
-                <span className="relative z-10">Bride's Schedule</span>
+                <span className="relative z-10">Bride&apos;s Schedule</span>
               </button>
               <button
                 onClick={() => setActiveTab('groom')}
@@ -57,7 +57,7 @@ export default function SchedulesTabs() {
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                   />
                 )}
-                <span className="relative z-10">Groom's Schedule</span>
+                <span className="relative z-10">Groom&apos;s Schedule</span>
               </button>
             </div>
           </div>

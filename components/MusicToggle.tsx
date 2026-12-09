@@ -7,24 +7,38 @@ import weddingData from '@/data/weddingData.json';
 export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [available, setAvailable] = useState(true);
+
+  if (!available) {
+    return null;
+  }
 
   function toggle() {
     const audio = audioRef.current;
     if (!audio) return;
     if (playing) {
       audio.pause();
+      setPlaying(false);
     } else {
-      audio.play().catch(() => {
-        /* autoplay may be blocked until user gesture — this click is the gesture */
-      });
+      audio
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {
+          setPlaying(false);
+        });
     }
-    setPlaying(!playing);
   }
 
   return (
     <div className="fixed top-6 right-6 z-[500]">
-      <audio ref={audioRef} src={weddingData.music.src} loop />
+      <audio
+        ref={audioRef}
+        src={weddingData.music.src}
+        loop
+        onError={() => setAvailable(false)}
+      />
       <button
+        type="button"
         onClick={toggle}
         aria-label={weddingData.music.label}
         className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-white/50 text-gold backdrop-blur-md transition-transform hover:scale-105"

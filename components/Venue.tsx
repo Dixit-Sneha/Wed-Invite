@@ -2,7 +2,6 @@
 
 import ScrollReveal from './ScrollReveal';
 import weddingData from '@/data/weddingData.json';
-import { motion } from 'framer-motion';
 
 export default function Venue() {
   const { venue } = weddingData;
