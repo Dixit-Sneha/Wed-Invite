@@ -11,6 +11,7 @@ export default function RSVP() {
   const [attending, setAttending] = useState<'attending' | 'declining' | ''>('');
   const [guests, setGuests] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   const [error, setError] = useState('');
 
@@ -29,6 +30,7 @@ export default function RSVP() {
           attending,
           guests: Number(guests),
           message,
+          website,
         }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
@@ -202,6 +204,18 @@ export default function RSVP() {
                 >
                   Leave a Message
                 </label>
+              </div>
+
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="rsvp-website">Website</label>
+                <input
+                  id="rsvp-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
               </div>
 
               {error && <p className="text-xs text-red-700">{error}</p>}

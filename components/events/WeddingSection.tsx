@@ -1,9 +1,17 @@
 import ScrollReveal from '../ScrollReveal';
 import FloatingParticles from '../FloatingParticles';
 import weddingData from '@/data/weddingData.json';
+import { generateWeddingIcs } from '@/lib/calendar';
 
 export default function WeddingSection() {
   const e = weddingData.events.find((ev) => ev.id === 'wedding')!;
+  const icsContent = generateWeddingIcs({
+    title: weddingData.meta.title,
+    description: weddingData.meta.description,
+    location: weddingData.venue.address,
+    startISO: weddingData.couple.weddingDateISO,
+  });
+  const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`;
 
   return (
     <section
@@ -104,6 +112,15 @@ export default function WeddingSection() {
               style={{ color: e.theme.accentText, borderBottom: `1px solid ${e.theme.primary}` }}
             >
               See the route
+            </a>
+            <span className="w-px h-3" style={{ background: e.theme.primary }} />
+            <a
+              href={icsHref}
+              download="wedding-invite.ics"
+              className="inline-block text-[11px] tracking-[0.2em] uppercase pb-0.5 transition-opacity hover:opacity-70"
+              style={{ color: e.theme.accentText, borderBottom: `1px solid ${e.theme.primary}` }}
+            >
+              Add to calendar
             </a>
           </div>
 

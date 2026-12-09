@@ -6,10 +6,10 @@ An interactive digital wedding invitation built with Next.js 16 (App Router), Re
 
 - **Animated Envelope Opening (`components/Opening.tsx`)**: Damask backdrop, animated SVG mandala monogram, and interactive envelope reveal.
 - **Couple & Story Sections (`components/Hero.tsx`, `StoryBook.tsx`, `Profile.tsx`)**: Editorial hero, story narrative, and groom/bride family introductions driven by `data/weddingData.json`.
-- **Live Countdown & Event Schedules (`components/CoupleCountdown.tsx`, `SchedulesTabs.tsx`, `components/events/*`)**: Live wedding countdown (`hooks/useCountdown.ts`), themed ceremony sections (Haldi, Mehendi, Sangeet, Wedding), itinerary timeline, and interactive Bride/Groom schedule tabs.
+- **Live Countdown, Calendar Export & Schedules (`components/CoupleCountdown.tsx`, `SchedulesTabs.tsx`, `components/events/*`)**: Live wedding countdown (`hooks/useCountdown.ts`), themed ceremony sections (Haldi, Mehendi, Sangeet, Wedding) with RFC 5545 `.ics` calendar export (`lib/calendar.ts`), itinerary timeline, and interactive Bride/Groom schedule tabs.
 - **Photo Gallery & Venue (`components/Gallery.tsx`, `components/Venue.tsx`)**: Responsive photo grid with Radix Dialog lightbox and embedded venue map.
-- **Validated RSVP Form & API (`components/RSVP.tsx`, `app/api/rsvp/route.ts`)**: Client form wired to `POST /api/rsvp` with server-side payload validation (`lib/rsvp.ts`).
-- **Optional Audio Toggle (`components/MusicToggle.tsx`)**: Plays `/audio/theme.mp3` when present and gracefully hides when no audio track is bundled.
+- **Hardened RSVP API (`components/RSVP.tsx`, `app/api/rsvp/route.ts`)**: Client form wired to `POST /api/rsvp` with server-side validation (`lib/rsvp.ts`), honeypot anti-spam field, and sliding-window IP rate limiting (`lib/rateLimit.ts`).
+- **Production Readiness**: `GET /api/health` endpoint, SEO `robots.ts` & web `manifest.ts`, security response headers in `next.config.js`, and GitHub Actions CI.
 
 ## Tech Stack
 
@@ -18,7 +18,7 @@ An interactive digital wedding invitation built with Next.js 16 (App Router), Re
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4 (`@tailwindcss/postcss`, `tailwind-merge`, `clsx`) |
 | Animation & Scroll | Framer Motion, Lenis |
-| UI Primitives & Icons | Radix UI (`Dialog`, `Accordion`), Lucide React |
+| UI Primitives & Icons | Radix UI (`Dialog`), Lucide React |
 
 ## Project Structure
 
@@ -26,17 +26,20 @@ An interactive digital wedding invitation built with Next.js 16 (App Router), Re
 Wed-Invite/
 ├── .github/workflows/ci.yml   # Lint, typecheck, unit test, and build CI
 ├── app/
-│   ├── api/rsvp/route.ts      # Validated RSVP POST endpoint
+│   ├── api/health/route.ts    # Healthcheck endpoint
+│   ├── api/rsvp/route.ts      # Rate-limited, validated RSVP POST endpoint
 │   ├── globals.css            # Theme tokens and keyframe animations
 │   ├── layout.tsx             # Root layout with GlobalDecor & SmoothScrollProvider
-│   └── page.tsx               # Main invitation page
-├── components/                # UI sections, event themes, and Radix primitives
+│   ├── manifest.ts            # PWA web manifest
+│   ├── page.tsx               # Main invitation page
+│   └── robots.ts              # Search crawler directives
+├── components/                # UI sections, event themes, and Radix Dialog
 ├── data/weddingData.json      # Structured invitation content
+├── docs/                      # Architecture and JSON content guides
 ├── hooks/useCountdown.ts      # Live countdown hook
-├── lib/                       # Particle PRNG, RSVP validation, CSS utilities
+├── lib/                       # Calendar ICS, rate limiter, RSVP validator, particle PRNG
 ├── public/images/             # Photography and story illustrations
-├── tests/                     # Unit tests for RSVP validation and particle PRNG
-└── docs/                      # Design and planning notes
+└── tests/                     # Unit tests for RSVP, calendar ICS, rate limit, and particles
 ```
 
 ## Getting Started
@@ -59,11 +62,10 @@ Wed-Invite/
 ```bash
 npm run lint       # Run ESLint
 npm run typecheck  # Run TypeScript compiler check (tsc --noEmit)
-npm test           # Run unit tests (node:test)
+npm test           # Run unit tests (node:test via tsx)
 npm run build      # Create production Next.js build
 ```
 
-## Current Limitations
+## License
 
-- `POST /api/rsvp` validates and acknowledges submissions statelessly; connecting a database or email provider (such as Resend) is required for persistent RSVP storage.
-- `gsap` and `@gsap/react` are listed in `package.json` from earlier animation experiments while active sections animate with Framer Motion and CSS keyframes.
+MIT License - see [LICENSE](LICENSE).
